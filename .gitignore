@@ -19,6 +19,8 @@ output/diagrams/*.pdf
 output/rfc.md
 
 # Student-created agent files (copied from .template and filled in)
+AGENTS.md
+!team-lead/AGENTS.md
 CLAUDE.md
 !team-lead/CLAUDE.md
 .claude/agents/rfc_writer.md

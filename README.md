@@ -38,13 +38,17 @@ arch-reasoning-agent-practice/
 │   └── diagrams/                      ← agent writes new diagrams here
 │
 ├── team-lead/
-│   └── CLAUDE.md                      ← Alex Chen: real-time collaboration
+│   ├── AGENTS.md                      ← Alex Chen: real-time collaboration
+│   └── CLAUDE.md                      ← symlink to AGENTS.md (Claude Code)
 │
 ├── .claude/agents/
 │   ├── team_lead.md                   ← Alex Chen subagent (used by main agent)
 │   └── rfc_writer.md.template         ← Step 4: build the RFC writer subagent
 │
-├── CLAUDE.md.template                 ← Step 3: build the architecture reasoning agent
+├── .agents/skills/                    ← shared skills
+├── .claude/skills                     ← symlink to .agents/skills (Claude Code)
+│
+├── AGENTS.md.template                 ← Step 3: build the architecture reasoning agent
 └── README.md
 ```
 
@@ -65,7 +69,7 @@ Read `data/context/company.md` to understand the scenario, then browse `conduit-
 
 ## Step 1 — Meet the team lead and gather requirements
 
-The team lead chatbot is already built (`team-lead/CLAUDE.md`) — you only need to talk to it. Open it as its own workspace:
+The team lead chatbot is already built (`team-lead/AGENTS.md`) — you only need to talk to it. Open it as its own workspace:
 
 ```bash
 cd team-lead
@@ -97,7 +101,8 @@ This is the main agent. It reads ADRs, identifies gaps, proposes options, genera
 1. Copy the template:
 
 ```bash
-cp CLAUDE.md.template CLAUDE.md
+cp AGENTS.md.template AGENTS.md
+ln -s AGENTS.md CLAUDE.md   # only needed for Claude Code
 ```
 
 2. Fill in every `[TODO]`. Required sections:
@@ -114,7 +119,7 @@ cp CLAUDE.md.template CLAUDE.md
 
 ### Required guardrails
 
-Your `CLAUDE.md` **must** include both of these rules:
+Your `AGENTS.md` **must** include both of these rules:
 
 > `write_adr` must **not** be called unless the user's message contains **"write adr"**, **"save adr"**, or **"publish"**.
 
@@ -161,7 +166,7 @@ cp .claude/agents/rfc_writer.md.template .claude/agents/rfc_writer.md
 | **Output format** | How each section is structured |
 | **Guardrails** | What the RFC writer must never do |
 
-3. Update your `CLAUDE.md` to invoke `rfc_writer` after the ADR is written. The subagent receives:
+3. Update your `AGENTS.md` to invoke `rfc_writer` after the ADR is written. The subagent receives:
    - Full company context
    - All ADR content (existing + new)
    - The selected architecture option
@@ -234,9 +239,9 @@ The `.claude/settings.json` in this repo already pre-approves the two mermaid to
 ## Submission checklist
 
 - [ ] Requirements gathered from the team lead and posted on the Miro board
-- [ ] `CLAUDE.md` exists — no `[TODO]` tokens remain
-- [ ] ADR write gate present in `CLAUDE.md`
-- [ ] Diagram gate present in `CLAUDE.md`
+- [ ] `AGENTS.md` exists — no `[TODO]` tokens remain
+- [ ] ADR write gate present in `AGENTS.md`
+- [ ] Diagram gate present in `AGENTS.md`
 - [ ] Agent reads all 3 ADRs before proposing options
 - [ ] Agent presents 2–3 options and **waits** before writing anything
 - [ ] `output/diagrams/` contains a generated diagram
