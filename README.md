@@ -36,10 +36,10 @@ arch-reasoning-agent-practice/
 │   └── diagrams/                      ← agent writes new diagrams here
 │
 ├── team-lead/
-│   └── CLAUDE.md.template             ← Alex Chen: real-time collaboration
+│   └── CLAUDE.md                      ← Alex Chen: real-time collaboration
 │
 ├── .claude/agents/
-│   ├── team_lead.md.template          ← Alex Chen subagent (used by main agent)
+│   ├── team_lead.md                   ← Alex Chen subagent (used by main agent)
 │   └── rfc_writer.md.template         ← Step 4: build the RFC writer subagent
 │
 ├── CLAUDE.md.template                 ← Step 3: build the architecture reasoning agent
@@ -231,7 +231,6 @@ The `.claude/settings.json` in this repo already pre-approves the two mermaid to
 
 ## Submission checklist
 
-- [ ] Team lead `CLAUDE.md` and `.claude/agents/team_lead.md` exist
 - [ ] Requirements gathered from the team lead and posted on the Miro board
 - [ ] `CLAUDE.md` exists — no `[TODO]` tokens remain
 - [ ] ADR write gate present in `CLAUDE.md`

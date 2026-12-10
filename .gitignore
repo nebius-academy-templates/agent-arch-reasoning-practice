@@ -21,7 +21,6 @@ output/rfc.md
 # Student-created agent files (copied from .template and filled in)
 CLAUDE.md
 !team-lead/CLAUDE.md
-.claude/agents/team_lead.md
 .claude/agents/rfc_writer.md
 
 # Claude Code local overrides
