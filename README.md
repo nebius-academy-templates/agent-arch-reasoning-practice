@@ -2,6 +2,8 @@
 
 In this practice you will interview an engineering team lead to gather requirements, then build agents from scratch: an architecture reasoning orchestrator and an RFC writer subagent. The tools and data are provided — your job is to write the agent instructions.
 
+This practice is AI tool agnostic: the examples use Claude Code, but any AI coding agent can follow it.
+
 The target codebase is the **Conduit RealWorld** app (`conduit-realworld-example-app/`), a Medium-clone with a Node.js/Express backend, Sequelize + PostgreSQL, and a React/Vite frontend.
 
 The team lead is **Alex Chen** (`team-lead/`), who requests real-time collaborative article editing (WebSockets + OT).
@@ -250,4 +252,4 @@ The `.claude/settings.json` in this repo already pre-approves the two mermaid to
 - Browse `conduit-realworld-example-app/backend/` — the agent should be able to reason about what the real code actually does, not just the company doc.
 - The write gate is the most important guardrail. Test that the agent does **not** call `write_adr` when you say "looks good" or "I approve".
 - If the agent skips a step, add more explicit ordering language to the workflow section ("do not proceed to step N until step N-1 is complete").
-- For Cursor or Windsurf: use the same template content, saved to `.cursor/rules/architecture-agent.mdc` or `.windsurfrules` respectively. For the Team Lead, open `team-lead/` as a separate workspace root.
+- Any AI coding agent works. The examples use Claude Code, but the templates are plain Markdown: save the same content under your tool's instruction file (for example `AGENTS.md`) and use its subagent mechanism for the team lead and RFC writer. For the team lead, open `team-lead/` as a separate workspace root.
