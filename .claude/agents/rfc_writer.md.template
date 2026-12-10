@@ -17,7 +17,7 @@ The main architecture agent passes you the following in your prompt. Use all of 
 - **New ADR** — the ADR written during this session (path: `output/adrs/`)
 - **Target architecture description** — the selected option with pros/cons/rationale
 - **Diagram path** — path to the saved Mermaid diagram in `output/diagrams/`
-- **Requirements summary** — business requirements gathered from the founder interview
+- **Requirements summary** — business requirements gathered from the team lead interview
 
 ## RFC sections to produce
 [TODO: list the sections your RFC must contain, in order.

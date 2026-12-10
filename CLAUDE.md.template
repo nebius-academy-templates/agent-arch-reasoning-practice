@@ -50,7 +50,7 @@ Your workflow must include at minimum:
   1. Load company context
   2. List and read all ADRs
   3. Read current architecture diagram
-  4. Clarify with founder subagent (when needed)
+  4. Clarify with team lead subagent (when needed)
   5. Identify and present architectural gaps
   6. Propose and present solution options — then WAIT
   7. Generate diagram after user selects an option

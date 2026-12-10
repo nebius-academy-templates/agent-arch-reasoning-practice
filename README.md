@@ -1,22 +1,16 @@
 # Practice — Building an Architecture Reasoning Agent
 
-In this practice you will build agents from scratch: an engineering team lead chatbot, an architecture reasoning orchestrator, and an RFC writer subagent. The tools and data are provided — your job is to write the agent instructions.
+In this practice you will interview an engineering team lead to gather requirements, then build agents from scratch: an architecture reasoning orchestrator and an RFC writer subagent. The tools and data are provided — your job is to write the agent instructions.
 
 The target codebase is the **Conduit RealWorld** app (`conduit-realworld-example-app/`), a Medium-clone with a Node.js/Express backend, Sequelize + PostgreSQL, and a React/Vite frontend.
 
-Three team lead personas are provided — each requests a different feature. Pick one to start:
-
-| Persona | Directory | Feature requested |
-|---------|-----------|-------------------|
-| **Alex Chen** | `team-lead/` | Real-time collaborative article editing (WebSockets + OT) |
-| **Marcus Webb** | `team-lead-2/` | AI-powered personalized article feed (recommendation engine) |
-| **Priya Sharma** | `team-lead-3/` | Premium subscription paywall + writer revenue share (Stripe) |
+The team lead is **Alex Chen** (`team-lead/`), who requests real-time collaborative article editing (WebSockets + OT).
 
 ---
 
 ## Repository layout
 
-```
+```text
 arch-reasoning-agent-practice/
 ├── conduit-realworld-example-app/         ← the real codebase under analysis
 │   ├── backend/                           ← Express + Sequelize + PostgreSQL
@@ -43,15 +37,9 @@ arch-reasoning-agent-practice/
 │
 ├── team-lead/
 │   └── CLAUDE.md.template             ← Alex Chen: real-time collaboration
-├── team-lead-2/
-│   └── CLAUDE.md.template             ← Marcus Webb: AI personalized feed
-├── team-lead-3/
-│   └── CLAUDE.md.template             ← Priya Sharma: premium subscriptions
 │
 ├── .claude/agents/
 │   ├── team_lead.md.template          ← Alex Chen subagent (used by main agent)
-│   ├── team_lead_2.md.template        ← Marcus Webb subagent (used by main agent)
-│   ├── team_lead_3.md.template        ← Priya Sharma subagent (used by main agent)
 │   └── rfc_writer.md.template         ← Step 4: build the RFC writer subagent
 │
 ├── CLAUDE.md.template                 ← Step 3: build the architecture reasoning agent
@@ -73,31 +61,18 @@ Read `data/context/company.md` to understand the scenario, then browse `conduit-
 
 ---
 
-## Step 1 — Build a Team Lead chatbot
+## Step 1 — Meet the team lead and gather requirements
 
-Three personas are available. Pick one (or build all three for extra practice).
-
-| Persona | Feature | Templates to copy |
-|---------|---------|-------------------|
-| Alex Chen | Real-time collab editing | `team-lead/CLAUDE.md.template` → `team-lead/CLAUDE.md`<br>`.claude/agents/team_lead.md.template` → `.claude/agents/team_lead.md` |
-| Marcus Webb | AI personalized feed | `team-lead-2/CLAUDE.md.template` → `team-lead-2/CLAUDE.md`<br>`.claude/agents/team_lead_2.md.template` → `.claude/agents/team_lead_2.md` |
-| Priya Sharma | Premium subscriptions | `team-lead-3/CLAUDE.md.template` → `team-lead-3/CLAUDE.md`<br>`.claude/agents/team_lead_3.md.template` → `.claude/agents/team_lead_3.md` |
-
-Each persona already has content filled in — the templates are complete, not blank. Read them, then optionally customise before running.
-
-Test the standalone chatbot for your chosen persona:
+The team lead chatbot is already built (`team-lead/CLAUDE.md`) — you only need to talk to it. Open it as its own workspace:
 
 ```bash
-cd team-lead        # or team-lead-2 / team-lead-3
+cd team-lead
 claude
 ```
 
-**Good opening questions by persona:**
-- Alex: *"What exactly should two writers be able to do at the same time?"*
-- Marcus: *"What data do you have today that a recommendation engine could use?"*
-- Priya: *"What happens if we charge a reader and the server crashes before we record it?"*
+Interview Alex to collect the critical information about the requirement: target scale, availability, pain points, and security/compliance. Start with *"Who are you?"* and keep asking until you have concrete, numeric answers. Then ask Alex to turn the conversation into a `requirements.md` file.
 
-The team lead should answer in product/delivery language and push back when proposals sound complex or slow to ship.
+Budget about 10 minutes for the interview and 5 for the file. Post your requirements on the Miro board.
 
 ---
 
@@ -152,6 +127,7 @@ claude          # from the arch-reasoning-agent-practice/ directory
 Send: `analyse the architecture`
 
 Confirm it:
+
 - Reads `company.md` and all 3 ADRs
 - Identifies at least 3 architectural gaps related to the real-time collaboration feature
 - Proposes 2–3 options with cost estimates and timelines
@@ -221,7 +197,7 @@ Add the following to your **user-level** Claude Code settings (`~/.claude/settin
 
 Open Claude Code (any project) and run:
 
-```
+```text
 /plugin install claude-mermaid
 ```
 
@@ -241,7 +217,7 @@ The install command enables the plugin automatically. You can verify it is activ
 
 From this project's root directory, open Claude Code and ask:
 
-```
+```text
 draw a simple mermaid flowchart with three boxes
 ```
 
@@ -255,9 +231,8 @@ The `.claude/settings.json` in this repo already pre-approves the two mermaid to
 
 ## Submission checklist
 
-- [ ] At least one team lead `CLAUDE.md` exists in `team-lead/`, `team-lead-2/`, or `team-lead-3/`
-- [ ] Matching `.claude/agents/team_lead*.md` file exists for your chosen persona
-- [ ] Team lead chatbot responds in delivery/product language (test: propose something complex — they should push back on scope or timeline)
+- [ ] Team lead `CLAUDE.md` and `.claude/agents/team_lead.md` exist
+- [ ] Requirements gathered from the team lead and posted on the Miro board
 - [ ] `CLAUDE.md` exists — no `[TODO]` tokens remain
 - [ ] ADR write gate present in `CLAUDE.md`
 - [ ] Diagram gate present in `CLAUDE.md`
